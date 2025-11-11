@@ -1,0 +1,21 @@
+<form method="POST">
+    {% csrf_token %}
+    {% if edit_form == True %}
+    <div>
+        <label for="template_id">テンプレートID</label>
+        <input disabled id="template_id" type="text" name="template_id" value="{{template_id}}">
+    </div>
+    {% endif %}
+    <div>
+        <label for="description">説明</label>
+        <textarea name="description" id="description">{{ description }}</textarea>
+    </div>
+    <div>
+        <label for="text">テキスト</label>
+        <textarea name="text" id="text">{{ text }}</textarea>
+    </div>
+    <button type="submit">{{ submitter }}</button>
+    {% if edit_form == True %}
+        <button type="submit" formaction="{{ delete_action }}" onclick="handleDeleteButton()">削除</button>
+    {% endif %}
+</form>

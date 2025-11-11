@@ -1,0 +1,11 @@
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" placeholder="件名" name="title"/>
+    <br>
+    <input type="text" placeholder="宛先" name="to"/>
+    <span>ex. メール１,メール２,メール３</span>
+    <br>
+    <textarea name="text" id="text" placeholder="メールテキスト"></textarea>
+    <br>
+    <button>Send</button>
+</form>

@@ -1,0 +1,55 @@
+<style>
+    table {
+        border-collapse: collapse;
+    }
+    table th,
+    table td {
+        border: 1px solid #ccc;
+        padding: 0.2rem 0.5rem;
+    }
+</style>
+<form id="clear"></form>
+<form id="send_email" action="/mailer/send_email"></form>
+<form>
+
+<p>全件: <span>{{total}}</span>件</p>
+<input type="text" name="description" placeholder="説明" value="{{description}}"/>
+<input type="text" name="text" placeholder="テキスト" value="{{text}}"/>
+<button type="submit" form="clear">クリア</button>
+<button type="submit">検索</button>
+<button type="submit" formaction="/mailer/create">新規登録</button>
+<button type="submit" form="send_email">メール送信</button>
+</form>
+<form >
+<table>
+    <thead>
+        <tr>
+            <th>テンプレートID</th>
+            <th>説明</th>
+            <th>テキスト</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody >
+        {% if email_templates %}
+
+            {% for email_template in email_templates %}
+            <tr>
+                <td>{{email_template.id}}</td>
+                <td>{{email_template.description}}</td>
+                <td><pre>{{email_template.text}}</pre></td>
+                <td>
+                    <button type="submit" formaction="/mailer/{{email_template.id}}/update">編集</button>
+                    <button type="submit" formaction="/mailer/{{email_template.id}}/delete">削除</button>
+                </td>
+            </tr>
+            {% endfor %}
+        
+        {% else %}
+            <tr>
+                <td colspan="4">表示するデータが存在していません。</td>
+            </tr>
+        {% endif %}
+    </tbody>
+</table>
+</form>
